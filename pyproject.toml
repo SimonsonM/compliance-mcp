@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compliance-mcp"
+version = "0.1.0"
+description = "MCP server for NIST CSF 2.0, CIS Controls v8.1 and NIST 800-53: search, crosswalk and coverage gaps."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "SimonsonM" }]
+keywords = ["mcp", "model-context-protocol", "grc", "compliance", "nist-csf", "cis-controls", "nist-800-53"]
+dependencies = ["mcp>=1.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+compliance-mcp = "compliance_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
